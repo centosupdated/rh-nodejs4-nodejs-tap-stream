@@ -10,10 +10,12 @@
 
 Name:		%{?scl_prefix}nodejs-tap-stream
 Version:	0.2.0
-Release:	4%{?dist}
+Release:	6%{?dist}
 Summary:	Taps a nodejs stream and logs the data that's coming through.
 Url:		http://registry.npmjs.org/tap-stream/-/tap-stream-0.2.0.tgz
 Source0:	https://registry.npmjs.org/%{npm_name}/-/%{npm_name}-%{version}.tgz
+Source1:    https://raw.githubusercontent.com/kasicka/tap-stream/090861dcbca70089b5272a7c3dab285f25c3f1bf/LICENSE
+# https://github.com/thlorenz/tap-stream/pull/1
 License:	BSD
 
 BuildArch:	noarch
@@ -40,7 +42,7 @@ Taps a nodejs stream and logs the data that's coming through.
 
 %prep
 %setup -q -n package
-
+cp -p %{SOURCE1} .
 rm -rf node_modules
 
 %build
@@ -61,10 +63,16 @@ cp -pr package.json *.js \
 %endif
 
 %files
-%doc README.md
+%doc README.md LICENSE
 %{nodejs_sitelib}/tap-stream
 
 %changelog
+* Fri Jun 10 2016 Zuzana Svetlikova <zsvetlik@redhat.com> - 0.2.0-6
+- Resolves: #1334856 , fix license
+
+* Thu Jun 09 2016 Zuzana Svetlikova <zsvetlik@redhat.com> - 0.2.0-5
+- Resolves: rhbz#1334856 , fixes wrong license
+
 * Tue Feb 16 2016 Zuzana Svetlikova <zsvetlik@redhat.com> - 0.2.0-4
 - Use macro in -runtime dependency
 
